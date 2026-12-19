@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
   // Phase 5.1 indexing gate — see verticalConfig.indexingGated.
   if (verticalConfig.indexingGated) {
     return {
-      rules: [{ userAgent: "*", disallow: "/" }],
+      rules: [{ userAgent: "*", disallow: ["/", "/claim"] }],
     };
   }
   return {
