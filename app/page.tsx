@@ -92,14 +92,14 @@ export default async function HomePage() {
             Search a public directory of licensed OB/GYNs by location
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link
+            <Link prefetch={false}
               href="/directory"
               className="px-8 py-3 rounded-lg font-semibold text-white transition-colors text-center"
               style={{ backgroundColor: verticalConfig.ctaColor }}
             >
               Find an OB/GYN &rarr;
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/directory"
               className="px-8 py-3 border-2 border-white rounded-lg font-semibold text-white hover:bg-white/10 transition-colors text-center"
             >

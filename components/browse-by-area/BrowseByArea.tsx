@@ -50,7 +50,7 @@ export default function BrowseByArea({
         <p className="mt-2 text-base text-gray-500">{sub}</p>
         {!hasHub && (
           <div className="mt-6">
-            <Link
+            <Link prefetch={false}
               href={href}
               className={`inline-block text-lg font-medium hover:underline transition-colors ${accentTextClass}`}
             >
