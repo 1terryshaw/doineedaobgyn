@@ -10,7 +10,7 @@ import UpgradeIntentCapture from "@/components/UpgradeIntentCapture"; // TDL #13
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  // Phase 5.1 indexing gate — noindex,nofollow on every page until human sign-off
+  // Phase 5.1 indexing gate - noindex,nofollow on every page until human sign-off
   // (see verticalConfig.indexingGated + app/robots.ts). Flip the flag to re-enable.
   ...(verticalConfig.indexingGated
     ? { robots: { index: false, follow: false } }
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     title: verticalConfig.name,
     description: verticalConfig.description,
     url: SITE_URL,
-    images: [{ url: "https://doineedaobgyn.com/og-share.png", width: 1200, height: 630, alt: "DoINeedAOBGYN.com — OB/GYN directory" }],
+    images: [{ url: "https://doineedaobgyn.com/og-share.png", width: 1200, height: 630, alt: "DoINeedAOBGYN.com - OB/GYN directory" }],
   },
   twitter: {
     card: "summary_large_image",
