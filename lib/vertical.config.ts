@@ -4,7 +4,7 @@ const verticalConfig = {
   name: "DoINeedAOBGYN.com",
   shortName: "DoINeedAOBGYN",
   tagline: "Find an OB/GYN near you",
-  description: "A public directory of licensed OB/GYNs compiled from state medical board records and NPPES. Search by location. Not a medical referral service — see our disclaimer.",
+  description: "A public directory of licensed OB/GYNs compiled from state medical board records and NPPES. Search by location. Not a medical referral service - see our disclaimer.",
   entity: "OB/GYN",
   entityPlural: "OB/GYNs",
   slug: "doineedaobgyn",
@@ -43,7 +43,7 @@ const verticalConfig = {
 
   // === TRIAGE ===
   // Disabled for the obgyn vertical: a symptom/diagnosis quiz would constitute
-  // medical advice (see app/disclaimer/page.tsx — "Not Medical Advice"). Directory only.
+  // medical advice (see app/disclaimer/page.tsx - "Not Medical Advice"). Directory only.
   triageEnabled: false,
   triageType: "quiz",
   triageQuestions: [],
@@ -62,13 +62,13 @@ const verticalConfig = {
   },
   triageDisclaimer: "This directory provides listing information only and is not medical advice, diagnosis, or treatment. If you are experiencing a medical emergency, call 911.",
 
-  // === SECTION A: SPECIALTY TILES — INTENTIONALLY EMPTY (single-specialty site) ===
+  // === SECTION A: SPECIALTY TILES - INTENTIONALLY EMPTY (single-specialty site) ===
   // DoINeedAOBGYN.com is a single-specialty directory; there is no
   // "browse by specialty" grid. Empty array also keeps /specialty out of the
   // sitemap (app/sitemap/[id]/route.ts iterates this) and the /directory
   // listing_type filter (lib/constants.ts → LISTING_TYPES). Multi-specialty
   // browsing lives on the parent hub, doineedaphysician.com.
-  showSpecialtyFilter: false, // TDL #980 — listing_type data gap; dropdown hidden until enrichment
+  showSpecialtyFilter: false, // TDL #980 - listing_type data gap; dropdown hidden until enrichment
   categoryLabels: [] as { slug: string; label: string; emoji: string; description: string }[],
 
   // === SECTION B: RELATED SPECIALISTS (external cross-links) ===
@@ -81,16 +81,16 @@ const verticalConfig = {
   ],
 
   // === NATIONAL REGIONS ===
-  // REGION HUBS — empty-city-hubs-fan-v1 (F2, 2026-09-07). See K200.
+  // REGION HUBS - empty-city-hubs-fan-v1 (F2, 2026-09-07). See K200.
   //
   // The 60 Canadian CITY hubs the donor template shipped (toronto, ottawa, montreal,
-  // vancouver, …) were REMOVED. obgyn_listings is 5,168 rows, 100% US — ZERO CA — so
+  // vancouver, …) were REMOVED. obgyn_listings is 5,168 rows, 100% US - ZERO CA - so
   // every one of them rendered an indexable empty 200 and was advertised in the
   // sitemap. No backfill would have filled them: this is a market mismatch, not a
   // grain one, and the fix is curation.
   //
   // The 13 Canadian PROVINCE hubs (ab, bc, on, …) are DELIBERATELY KEPT. Terry's
-  // ruling 2026-09-07: gate state/province hubs, never remove them — they 404 while
+  // ruling 2026-09-07: gate state/province hubs, never remove them - they 404 while
   // empty and self-revive the day CA rows land. Only city hubs are curated away.
   regions: [
     // Ontario
@@ -186,7 +186,7 @@ const verticalConfig = {
   // === CROSS-REFERRAL (v7) ===
   cluster: "B",
   crossReferrals: [
-    { name: 'Not Sure Which Pro?', url: 'https://doineedapro.com', description: 'Free AI triage — tell us your problem, we\'ll tell you which type of pro to call' },
+    { name: 'Not Sure Which Pro?', url: 'https://doineedapro.com', description: 'Free AI triage - tell us your problem, we\'ll tell you which type of pro to call' },
     { name: "Find Any Physician", url: "https://doineedaphysician.com", pathPattern: "/{city}" },
     { name: "Find a Therapist", url: "https://doineedatherapist.org", pathPattern: "/{city}" },
   ],
@@ -210,7 +210,7 @@ const verticalConfig = {
       answer: "Records may be incomplete or outdated. License status, location, and contact details can change after our last data refresh. Always confirm current details with the OB/GYN's office and the state medical board before relying on them."
     },
     {
-      question: "I'm an OB/GYN — how do I claim, correct, or remove my listing?",
+      question: "I'm an OB/GYN - how do I claim, correct, or remove my listing?",
       answer: "Click 'Claim Your Listing' on your listing page and verify ownership with your professional email, or contact us via the contact page. Claiming and corrections are free, and we respond to verified removal requests within 7 business days."
     },
     {
