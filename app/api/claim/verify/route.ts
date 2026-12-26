@@ -5,6 +5,7 @@ import { evaluateRepublish } from "@/lib/republish-guard";
 import { logRepublishDecision } from "@/lib/republish-audit";
 import { signPlaceResolve } from "@/lib/billing-handoff";
 import { isNameEmailRefusal, withNameEmailReason, nameEmailClassForRow } from "@/lib/name-email-guard";
+import { centralHandoffPath, ownerSurfaceMode } from "@/lib/owner-surface";
 
 export const dynamic = "force-dynamic";
 
@@ -224,7 +225,13 @@ export async function POST(request: NextRequest) {
     /* swallow — the claim is already done; resolution is best-effort */
   }
 
-  const response = NextResponse.redirect(`${siteUrl}/owner/${slug}`, 303);
+  // One Owner Dashboard: under owner_surface_mode central_only a claim goes
+  // straight to the central dashboard; the flag alone restores the in-site landing.
+  const toCentral = (await ownerSurfaceMode()) === "central_only";
+  const response = NextResponse.redirect(
+    toCentral ? `${siteUrl}${centralHandoffPath("dashboard")}` : `${siteUrl}/owner/${slug}`,
+    303,
+  );
   setAuthCookie(response, token, slug);
   return response;
 }
